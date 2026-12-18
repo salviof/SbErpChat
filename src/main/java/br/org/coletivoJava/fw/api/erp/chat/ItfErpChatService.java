@@ -93,6 +93,21 @@ public interface ItfErpChatService {
 
     public boolean salaTornarMembroAdmin(ComoChatSalaBean pSala, String pCodigoMembro) throws ErroConexaoServicoChat;
 
+    /**
+     * Redefine os níveis de poder da sala: o usuário administrativo do serviço
+     * continua dono (nível máximo) e os moderadores informados recebem poder
+     * de convidar, expulsar e banir. Quem não estiver na lista perde o nível
+     * especial. Os códigos não precisam ser de membros atuais da sala.
+     *
+     * @param pSala sala
+     * @param pCodigosModeradores códigos dos usuários moderadores
+     * @return true se a atualização foi aceita pelo servidor
+     * @throws ErroConexaoServicoChat falha de comunicação
+     */
+    public default boolean salaDefinirModeradores(ComoChatSalaBean pSala, List<String> pCodigosModeradores) throws ErroConexaoServicoChat {
+        throw new UnsupportedOperationException("Definição de moderadores não implementada neste serviço de chat");
+    }
+
     public boolean salaLerUltimoEvento(String pCodigoSala, ComoUsuarioChat pUsuarioLeitura) throws ErroConexaoServicoChat;
 
     public JsonArray salaLerUltimasMensagens(String pCodigoSala) throws ErroConexaoServicoChat;
